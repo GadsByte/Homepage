@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--ink:#17181e;--blue:#304fff;--paper:#fbfaf5}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,Helvetica,sans-serif}
+.wrap{width:min(1120px,88%);margin:auto}
+a{text-decoration:none;color:inherit;font-weight:600}
+svg{height:20px;width:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.grid{border-bottom:2px solid}
+.bar,nav,.logo,.git,.actions,.button,.where,.heading,.heading a,h3,footer{display:flex;align-items:center}
+.bar,footer,.heading,h3{justify-content:space-between}
+.bar{height:82px}
+.logo{font-size:25px;letter-spacing:-1.3px;gap:10px;font-weight:800}
+nav{gap:36px;margin-left:auto;margin-right:40px}
+nav a{padding:9px 0;border-bottom:2px solid transparent}
+nav a[aria-current],nav a:hover,.heading a:hover,footer a:hover{color:var(--blue);border-color:currentColor}
+.git{gap:9px;padding:10px 15px;border:1.8px solid;border-radius:9px}
+.git svg:last-child,.heading svg{width:17px;height:17px}
+.git:hover{color:white;background:var(--ink);border-color:var(--ink)}
+.grid{background-image:linear-gradient(#343e7010 1px,transparent 1px),linear-gradient(90deg,#343e7010 1px,transparent 1px);background-size:36px 36px;background-position:center}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center;padding:52px 0 60px}
+.where{gap:8px;font:700 14px 'Courier New',monospace;letter-spacing:.4px;color:#2946e3}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(54px,7.8vw,100px);line-height:1.06;letter-spacing:-.065em;margin:19px 0 21px}
+em{font-style:normal;color:var(--blue)}
+p{line-height:1.55;color:#41424b}
+.hero p{font-size:clamp(18px,1.6vw,22px);max-width:475px;letter-spacing:-.025em}
+.actions{gap:16px;margin-top:32px}
+.button{padding:15px 23px;background:var(--paper);border:2px solid var(--ink);border-radius:9px;box-shadow:3px 3px var(--ink);gap:13px;justify-content:center}
+.button:first-child{background:var(--blue);color:white}
+.button:hover,.cards a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px var(--ink)}
+.button:active,.cards a:active{transform:translate(2px,2px);box-shadow:none}
+.pc{display:block;width:100%;height:auto}
+#projects,#about{padding:58px 0 72px}
+h2{font-size:clamp(32px,3.2vw,42px);letter-spacing:-.06em}
+.heading a{gap:7px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:29px}
+.cards a{overflow:hidden;border:2px solid;border-radius:15px;background:#fffef9;box-shadow:3px 3px;transition:.16s}
+.art{height:178px;background:#d5ceff;border-bottom:2px solid;display:grid;place-items:center}
+.cards a:nth-child(2) .art{background:#aff0cd}
+.cards a:last-child .art{background:#ffccaa}
+.art img{height:163px;width:100%}
+.copy{padding:22px}
+h3{font-size:24px;letter-spacing:-1px;margin-bottom:10px}
+.copy p{font-weight:400}
+#about,footer{border-top:2px solid}
+#about{display:grid;grid-template-columns:1fr 2fr}
+#about p{font-size:18px;max-width:650px}
+#about p+p{margin-top:16px}
+footer{padding:32px 0}
+footer .logo{font-size:21px}
+@media(max-width:950px){.cards{gap:14px}.copy{padding:15px}h3{font-size:20px}.hero p{max-width:95%}}
+@media(max-width:760px){
+.bar{height:68px}.logo{font-size:21px;gap:6px}.logo img{width:29px;height:29px}
+nav{gap:16px;margin-right:18px;font-size:14px}.git{padding:6px;border:none}.git span,.git svg:last-child,nav a:first-child{display:none}
+.hero{display:flex;flex-direction:column;padding:44px 0 18px}
+h1{font-size:min(15vw,84px);margin:14px 0 16px}
+.hero p{max-width:510px}.actions{margin-top:23px;gap:12px}.button{padding:13px 17px;font-size:15px}
+.pc{width:min(93%,380px);margin-top:22px}
+#projects,#about{padding:36px 0 44px}
+.heading{flex-wrap:wrap;gap:12px}.heading a{font-size:14px}
+.cards,#about{grid-template-columns:1fr;gap:24px}.copy{padding:20px}h3{font-size:23px}
+}
+@media(max-width:380px){nav{gap:10px;margin-right:7px}.button{padding:12px}.logo{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
