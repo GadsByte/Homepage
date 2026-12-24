@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GadsByte | Games &amp; web projects</title>
+<meta name="description" content="Explore my side projects, from dark fantasy tactics to a magazine about my Football Manager saves.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.62 4.62 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.38.82 1.11.82 2.24v3.34c0 .32.22.7.83.58A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="logo" href="#home"><img src="mark.svg" width="36" height="36" alt="">GadsByte</a>
+<nav aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+<a class="git" href="https://github.com/GadsByte" aria-label="GadsByte on GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#up"/></svg></a>
+</div></header>
+<main>
+<div class="grid"><section class="wrap hero">
+<div>
+<div class="where">&gt;_ &nbsp;Hello, world!</div>
+<h1>GadsByte<em>.</em></h1>
+<p>I build games and web apps in my spare time. This is where I share what I’m working on.</p>
+<div class="actions"><a href="#projects" class="button">View projects <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="#about" class="button">About me</a></div>
+</div>
+<img class="pc" src="computer.svg" alt="Illustration of a smiling retro computer" width="520" height="416">
+</section></div>
+<section class="wrap" id="projects">
+<div class="heading"><h2>Featured projects</h2><a href="https://github.com/GadsByte?tab=repositories">All repositories <svg><use href="#up"/></svg></a></div>
+<div class="cards">
+<a href="https://github.com/GadsByte/ruinwrought-godot">
+<div class="art"><img src="sword.svg" alt=""></div>
+<div class="copy"><h3>Ruinwrought<svg><use href="#up"/></svg></h3><p>A dark fantasy tactics game built in Godot. Lead a faction into battle on a hex grid.</p></div></a>
+<a href="https://github.com/GadsByte/halfspace-football">
+<div class="art"><img src="football.svg" alt=""></div>
+<div class="copy"><h3>Halfspace Football<svg><use href="#up"/></svg></h3><p>Turn-based football in the browser. Move all eleven players and pick apart the opposition one pass at a time.</p></div></a>
+<a href="https://github.com/GadsByte/Football-news">
+<div class="art"><img src="paper.svg" alt=""></div>
+<div class="copy"><h3>Extra Time<svg><use href="#up"/></svg></h3><p>A football magazine where the transfers, title races and fan reactions all come from my Football Manager saves.</p></div></a>
+</div>
+</section>
+<section id="about" class="wrap"><h2>About me</h2><div><p>I’m the person behind <strong>GadsByte</strong>. I like taking the bits of games I spend the most time thinking about and building something around them.</p><p>With Halfspace Football, I wanted to slow the game down enough to plan a run, draw a defender out and thread a pass through the gap. With Extra Time, I wanted to read the morning papers after a big match in Football Manager.</p><p>Ruinwrought takes that love of tactics into a world of its own, where holding a single hex can win the battle.</p></div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="28" height="28" alt="">GadsByte</a><a href="#home">Back to top ↑</a></footer>
+<script>
+const links = document.querySelectorAll('nav a');
+function highlight(){
+ const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+ let current = '#home';
+ for(const link of links) if(document.querySelector(link.hash).getBoundingClientRect().top <= 110 || atEnd) current = link.hash;
+ for(const link of links) if(link.hash === current) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+}
+addEventListener('scroll',highlight,{passive:true});
+addEventListener('resize',highlight);
+highlight();
+</script>
+</body>
+</html>
